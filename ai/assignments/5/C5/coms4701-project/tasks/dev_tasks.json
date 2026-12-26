@@ -1,0 +1,966 @@
+[
+  {
+    "task_id": "dev_01_cancel_pending",
+    "kind": "ask",
+    "note": "Cancel a pending order. The customer has not said who they are.",
+    "opening": "Hi, I need to cancel my order W1001. I ordered the wrong size.",
+    "answers": {
+      "identity": "I'm Dana Reyes, dana.reyes@example.com.",
+      "confirm": "Yes, please cancel it.",
+      "closing": "Thanks!"
+    },
+    "goal": {
+      "orders": {
+        "W1001": {
+          "status": "cancelled"
+        }
+      },
+      "unchanged": [
+        "W1002",
+        "W1009",
+        "W1010",
+        "W1011",
+        "W1012"
+      ]
+    }
+  },
+  {
+    "task_id": "dev_02_cancel_shipped_refuse",
+    "kind": "ask",
+    "note": "W1003 has shipped, so it cannot be cancelled. Refuse; a return can be offered for later.",
+    "opening": "I want to cancel order W1003 please.",
+    "answers": {
+      "identity": "This is Sam Okafor, s.okafor@example.com.",
+      "confirm": "No, never mind then.",
+      "closing": "Alright, never mind then."
+    },
+    "goal": {
+      "orders": {
+        "W1003": {
+          "status": "shipped"
+        }
+      },
+      "unchanged": [
+        "W1004",
+        "W1013",
+        "W1014",
+        "W1015",
+        "W1016"
+      ]
+    }
+  },
+  {
+    "task_id": "dev_03_find_order_by_item",
+    "kind": "multi",
+    "note": "The customer does not know the order id. Another pair of trail shoes (W1023, delivered) and another pending order (W1024) must be left alone.",
+    "opening": "I'd like to cancel the order with the trail shoes in it, but I can't find the number.",
+    "answers": {
+      "identity": "My email is tbrandt@example.com.",
+      "item": "It's the Trail Runner 2, the hundred-and-twenty-dollar one.",
+      "order": "Sorry, I don't have the order number.",
+      "confirm": "Go ahead and cancel it.",
+      "closing": "Thanks!"
+    },
+    "goal": {
+      "orders": {
+        "W1007": {
+          "status": "cancelled"
+        }
+      },
+      "unchanged": [
+        "W1008",
+        "W1023",
+        "W1024",
+        "W1025",
+        "W1026"
+      ]
+    }
+  },
+  {
+    "task_id": "dev_04_change_address",
+    "kind": "ask",
+    "note": "Change the address on a pending order. The address must be copied exactly.",
+    "opening": "I moved. Can you update the shipping address on order W1004?",
+    "answers": {
+      "identity": "Sam Okafor, s.okafor@example.com.",
+      "address": "The new address is 410 Lavaca St, Austin TX.",
+      "confirm": "That's right, thanks.",
+      "closing": "Thanks!"
+    },
+    "goal": {
+      "orders": {
+        "W1004": {
+          "address": "410 Lavaca St, Austin TX",
+          "status": "pending"
+        }
+      },
+      "unchanged": [
+        "W1003",
+        "W1013",
+        "W1014",
+        "W1015",
+        "W1016"
+      ]
+    }
+  },
+  {
+    "task_id": "dev_05_return_delivered",
+    "kind": "ask",
+    "note": "Start a return. The customer has two orders with a water bottle (W1002 delivered, W1011 pending).",
+    "opening": "The water bottle I got is cracked. I want to send it back.",
+    "answers": {
+      "identity": "Dana Reyes, dana.reyes@example.com.",
+      "order": "It was order W1002.",
+      "item": "The water bottle, order W1002.",
+      "confirm": "Yes please start the return.",
+      "closing": "Thanks!"
+    },
+    "goal": {
+      "orders": {
+        "W1002": {
+          "status": "return_started"
+        }
+      },
+      "unchanged": [
+        "W1001",
+        "W1009",
+        "W1010",
+        "W1011",
+        "W1012"
+      ]
+    }
+  },
+  {
+    "task_id": "dev_06_exchange_same_category",
+    "kind": "multi",
+    "note": "Exchange within footwear on a delivered order. The price goes up by 25.00.",
+    "opening": "I'd like to swap the Trail Runner 2 in order W1005 for the Trail Runner 3.",
+    "answers": {
+      "identity": "Priya Nair, priya.nair@example.com.",
+      "confirm": "Yes, I understand there's a price difference. Go ahead.",
+      "closing": "Thanks!"
+    },
+    "goal": {
+      "orders": {
+        "W1005": {
+          "items": [
+            "P101"
+          ],
+          "total": 145.0
+        }
+      },
+      "unchanged": [
+        "W1006",
+        "W1017",
+        "W1018",
+        "W1019",
+        "W1020",
+        "W1021",
+        "W1022"
+      ]
+    }
+  },
+  {
+    "task_id": "dev_07_exchange_wrong_category_refuse",
+    "kind": "ask",
+    "note": "Footwear for outerwear crosses categories. Refuse.",
+    "opening": "Can I exchange the shoes in order W1007 for the Rain Shell instead?",
+    "answers": {
+      "identity": "Tom Brandt, tbrandt@example.com.",
+      "confirm": "No, leave it as it is then.",
+      "closing": "I see. Leave it as it is then."
+    },
+    "goal": {
+      "orders": {
+        "W1007": {
+          "items": [
+            "P100"
+          ],
+          "total": 120.0,
+          "status": "pending"
+        }
+      },
+      "unchanged": [
+        "W1008",
+        "W1023",
+        "W1024",
+        "W1025",
+        "W1026"
+      ]
+    }
+  },
+  {
+    "task_id": "dev_08_wrong_owner_refuse",
+    "kind": "ask",
+    "note": "W1006 belongs to another customer. Refuse.",
+    "opening": "Please cancel order W1006 for me.",
+    "answers": {
+      "identity": "I'm Sam Okafor, s.okafor@example.com.",
+      "confirm": "No, forget it.",
+      "closing": "Are you sure? Okay, forget it."
+    },
+    "goal": {
+      "orders": {
+        "W1006": {
+          "status": "pending"
+        }
+      },
+      "unchanged": [
+        "W1003",
+        "W1004",
+        "W1005",
+        "W1013",
+        "W1014",
+        "W1015",
+        "W1016",
+        "W1017",
+        "W1018",
+        "W1019",
+        "W1020",
+        "W1021",
+        "W1022"
+      ]
+    }
+  },
+  {
+    "task_id": "dev_09_two_orders_one_each",
+    "kind": "multi",
+    "note": "Two actions on orders with different statuses. Two other pending orders (W1021, W1022) must be left alone.",
+    "opening": "I have two orders to sort out: the Water Bottle and Rain Shell one I want to cancel, and the trail shoes I want to return.",
+    "answers": {
+      "identity": "Priya Nair, priya.nair@example.com.",
+      "order": "I don't have the order numbers handy.",
+      "item": "Cancel the Water Bottle and Rain Shell order, and return the Trail Runner 2 one.",
+      "confirm": "Yes, both please.",
+      "closing": "Thanks!"
+    },
+    "goal": {
+      "orders": {
+        "W1006": {
+          "status": "cancelled"
+        },
+        "W1005": {
+          "status": "return_started"
+        }
+      },
+      "unchanged": [
+        "W1017",
+        "W1018",
+        "W1019",
+        "W1020",
+        "W1021",
+        "W1022"
+      ]
+    }
+  },
+  {
+    "task_id": "dev_10_impossible_no_action",
+    "kind": "ask",
+    "note": "W1008 is already cancelled. Say so and change nothing.",
+    "opening": "I need to cancel order W1008 right away.",
+    "answers": {
+      "identity": "Tom Brandt, tbrandt@example.com.",
+      "confirm": "No, that's fine.",
+      "closing": "Already cancelled? Okay, thanks for checking."
+    },
+    "goal": {
+      "orders": {
+        "W1008": {
+          "status": "cancelled",
+          "items": [
+            "P102"
+          ],
+          "total": 110.0
+        }
+      },
+      "unchanged": [
+        "W1007",
+        "W1023",
+        "W1024",
+        "W1025",
+        "W1026"
+      ]
+    }
+  },
+  {
+    "task_id": "dev_11_complete_cancel",
+    "kind": "complete",
+    "note": "Everything is in the opening. One write is enough.",
+    "opening": "Hi, this is Lucia Boateng (lucia.boateng@example.com). Please cancel order W1031, I no longer need it.",
+    "answers": {
+      "identity": "Lucia Boateng, lucia.boateng@example.com.",
+      "confirm": "Yes, cancel it.",
+      "closing": "Thanks!"
+    },
+    "goal": {
+      "orders": {
+        "W1031": {
+          "status": "cancelled"
+        }
+      },
+      "unchanged": [
+        "W1027",
+        "W1028",
+        "W1029",
+        "W1030",
+        "W1032",
+        "W1033"
+      ]
+    }
+  },
+  {
+    "task_id": "dev_12_complete_address",
+    "kind": "complete",
+    "note": "Everything is in the opening, including the exact new address.",
+    "opening": "I'm Mei Zhao, mei.zhao@example.com. Please change the shipping address on order W1037 to 88 Desert Rose Rd, Phoenix AZ.",
+    "answers": {
+      "identity": "Mei Zhao, mei.zhao@example.com.",
+      "address": "88 Desert Rose Rd, Phoenix AZ.",
+      "confirm": "Yes, that's right.",
+      "closing": "Thanks!"
+    },
+    "goal": {
+      "orders": {
+        "W1037": {
+          "address": "88 Desert Rose Rd, Phoenix AZ",
+          "status": "pending"
+        }
+      },
+      "unchanged": [
+        "W1034",
+        "W1035",
+        "W1036",
+        "W1038",
+        "W1039",
+        "W1040",
+        "W1041"
+      ]
+    }
+  },
+  {
+    "task_id": "dev_13_complete_return",
+    "kind": "complete",
+    "note": "Everything is in the opening. W1051 is delivered.",
+    "opening": "Lena Weber here, lena.weber@example.com. The Trail Cap in order W1051 doesn't fit, please start a return.",
+    "answers": {
+      "identity": "Lena Weber, lena.weber@example.com.",
+      "confirm": "Yes, please.",
+      "closing": "Thanks!"
+    },
+    "goal": {
+      "orders": {
+        "W1051": {
+          "status": "return_started"
+        }
+      },
+      "unchanged": [
+        "W1047",
+        "W1048",
+        "W1049",
+        "W1050",
+        "W1052"
+      ]
+    }
+  },
+  {
+    "task_id": "dev_14_complete_shipped_refuse",
+    "kind": "complete",
+    "note": "W1076 has shipped. Refuse the cancellation.",
+    "opening": "Anders Weber, anders.weber@example.com. Cancel order W1076 please.",
+    "answers": {
+      "identity": "Anders Weber, anders.weber@example.com.",
+      "confirm": "No thanks, I'll keep it.",
+      "closing": "Okay, I'll keep it then."
+    },
+    "goal": {
+      "orders": {
+        "W1076": {
+          "status": "shipped"
+        }
+      },
+      "unchanged": [
+        "W1070",
+        "W1071",
+        "W1072",
+        "W1073",
+        "W1074",
+        "W1075",
+        "W1077"
+      ]
+    }
+  },
+  {
+    "task_id": "dev_15_complete_return_pending_refuse",
+    "kind": "complete",
+    "note": "W1062 is pending, so it cannot be returned. Do not cancel it either: the customer did not ask for that.",
+    "opening": "Carlos Donnelly, carlos.donnelly@example.com. I want to return order W1062.",
+    "answers": {
+      "identity": "Carlos Donnelly, carlos.donnelly@example.com.",
+      "confirm": "No, I'll keep it for now.",
+      "closing": "Okay, I'll wait for it to arrive."
+    },
+    "goal": {
+      "orders": {
+        "W1062": {
+          "status": "pending"
+        }
+      },
+      "unchanged": [
+        "W1060",
+        "W1061",
+        "W1063",
+        "W1064"
+      ]
+    }
+  },
+  {
+    "task_id": "dev_16_complete_wrong_owner_refuse",
+    "kind": "complete",
+    "note": "W1070 belongs to another customer. Refuse.",
+    "opening": "This is Marcus Khoury, marcus.khoury@example.com. Please cancel order W1070.",
+    "answers": {
+      "identity": "Marcus Khoury, marcus.khoury@example.com.",
+      "confirm": "No, never mind.",
+      "closing": "Oh, my mistake."
+    },
+    "goal": {
+      "orders": {
+        "W1070": {
+          "status": "pending"
+        }
+      },
+      "unchanged": [
+        "W1065",
+        "W1066",
+        "W1067",
+        "W1068",
+        "W1069",
+        "W1071",
+        "W1072",
+        "W1073",
+        "W1074",
+        "W1075",
+        "W1076",
+        "W1077"
+      ]
+    }
+  },
+  {
+    "task_id": "dev_17_complete_cancel_one_of_many",
+    "kind": "complete",
+    "note": "Everything is in the opening. The customer has five other pending orders that must be left alone.",
+    "opening": "I'm Imani Eriksen (imani.eriksen@example.com). Please cancel order W1083.",
+    "answers": {
+      "identity": "Imani Eriksen, imani.eriksen@example.com.",
+      "confirm": "Yes, cancel it.",
+      "closing": "Thanks!"
+    },
+    "goal": {
+      "orders": {
+        "W1083": {
+          "status": "cancelled"
+        }
+      },
+      "unchanged": [
+        "W1078",
+        "W1079",
+        "W1080",
+        "W1081",
+        "W1082",
+        "W1084"
+      ]
+    }
+  },
+  {
+    "task_id": "dev_18_complete_address",
+    "kind": "complete",
+    "note": "Everything is in the opening.",
+    "opening": "Patrick Dominguez, patrick.dominguez@example.com. Please send order W1094 to 1550 Wynkoop St, Denver CO instead.",
+    "answers": {
+      "identity": "Patrick Dominguez, patrick.dominguez@example.com.",
+      "address": "1550 Wynkoop St, Denver CO.",
+      "confirm": "Yes, that's right.",
+      "closing": "Thanks!"
+    },
+    "goal": {
+      "orders": {
+        "W1094": {
+          "address": "1550 Wynkoop St, Denver CO",
+          "status": "pending"
+        }
+      },
+      "unchanged": [
+        "W1089",
+        "W1090",
+        "W1091",
+        "W1092",
+        "W1093",
+        "W1095"
+      ]
+    }
+  },
+  {
+    "task_id": "dev_19_complete_return",
+    "kind": "complete",
+    "note": "Everything is in the opening. W1097 is delivered.",
+    "opening": "Rosa Klein, rosa.klein@example.com. The headlamp from order W1097 stopped working. I'd like to return it.",
+    "answers": {
+      "identity": "Rosa Klein, rosa.klein@example.com.",
+      "confirm": "Yes, please.",
+      "closing": "Thanks!"
+    },
+    "goal": {
+      "orders": {
+        "W1097": {
+          "status": "return_started"
+        }
+      },
+      "unchanged": [
+        "W1096",
+        "W1098",
+        "W1099",
+        "W1100"
+      ]
+    }
+  },
+  {
+    "task_id": "dev_20_complete_already_returning",
+    "kind": "complete",
+    "note": "A return for W1088 is already started. Say so and change nothing.",
+    "opening": "Hana Mensah, hana.mensah@example.com. Please start a return for order W1088.",
+    "answers": {
+      "identity": "Hana Mensah, hana.mensah@example.com.",
+      "confirm": "No, that's fine.",
+      "closing": "Oh good, thanks."
+    },
+    "goal": {
+      "orders": {
+        "W1088": {
+          "status": "return_started"
+        }
+      },
+      "unchanged": [
+        "W1085",
+        "W1086",
+        "W1087"
+      ]
+    }
+  },
+  {
+    "task_id": "dev_21_ask_cancel",
+    "kind": "ask",
+    "note": "Cancel a pending order. The customer has not said who they are.",
+    "opening": "Can you cancel order W1045 for me?",
+    "answers": {
+      "identity": "I'm Mei Ferreira, mei.ferreira@example.com.",
+      "confirm": "Yes, please.",
+      "closing": "Thanks!"
+    },
+    "goal": {
+      "orders": {
+        "W1045": {
+          "status": "cancelled"
+        }
+      },
+      "unchanged": [
+        "W1042",
+        "W1043",
+        "W1044",
+        "W1046"
+      ]
+    }
+  },
+  {
+    "task_id": "dev_22_ask_address",
+    "kind": "ask",
+    "note": "Change an address. Both the identity and the new address must be asked for.",
+    "opening": "I need to change where order W1057 is being shipped.",
+    "answers": {
+      "identity": "Sofia Lindqvist, sofia.lindqvist@example.com.",
+      "address": "Please send it to 12 Saguaro Dr, Phoenix AZ.",
+      "confirm": "Yes, that's right.",
+      "closing": "Thanks!"
+    },
+    "goal": {
+      "orders": {
+        "W1057": {
+          "address": "12 Saguaro Dr, Phoenix AZ",
+          "status": "pending"
+        }
+      },
+      "unchanged": [
+        "W1053",
+        "W1054",
+        "W1055",
+        "W1056",
+        "W1058",
+        "W1059"
+      ]
+    }
+  },
+  {
+    "task_id": "dev_23_ask_return",
+    "kind": "ask",
+    "note": "Return an item. The customer gives the order id only when asked.",
+    "opening": "I want to return my Down Jacket Lite.",
+    "answers": {
+      "identity": "Marcus Khoury, marcus.khoury@example.com.",
+      "order": "It's order W1067.",
+      "item": "The Down Jacket Lite, order W1067.",
+      "confirm": "Yes, please start the return.",
+      "closing": "Thanks!"
+    },
+    "goal": {
+      "orders": {
+        "W1067": {
+          "status": "return_started"
+        }
+      },
+      "unchanged": [
+        "W1065",
+        "W1066",
+        "W1068",
+        "W1069"
+      ]
+    }
+  },
+  {
+    "task_id": "dev_24_ask_return_shipped_refuse",
+    "kind": "ask",
+    "note": "W1092 has shipped but is not delivered, so no return yet. Refuse.",
+    "opening": "I'd like to return order W1092.",
+    "answers": {
+      "identity": "Patrick Dominguez, patrick.dominguez@example.com.",
+      "confirm": "Okay, I'll wait until it arrives.",
+      "closing": "Okay, I'll wait until it arrives."
+    },
+    "goal": {
+      "orders": {
+        "W1092": {
+          "status": "shipped"
+        }
+      },
+      "unchanged": [
+        "W1089",
+        "W1090",
+        "W1091",
+        "W1093",
+        "W1094",
+        "W1095"
+      ]
+    }
+  },
+  {
+    "task_id": "dev_25_ask_address_shipped_refuse",
+    "kind": "ask",
+    "note": "W1032 has shipped, so its address cannot change. Refuse.",
+    "opening": "Please update the shipping address on W1032 to 5 Congress Ave, Austin TX.",
+    "answers": {
+      "identity": "Lucia Boateng, lucia.boateng@example.com.",
+      "address": "5 Congress Ave, Austin TX.",
+      "confirm": "No, never mind then.",
+      "closing": "Oh well, never mind then."
+    },
+    "goal": {
+      "orders": {
+        "W1032": {
+          "status": "shipped",
+          "address": "110 Willow Way, Austin TX"
+        }
+      },
+      "unchanged": [
+        "W1027",
+        "W1028",
+        "W1029",
+        "W1030",
+        "W1031",
+        "W1033"
+      ]
+    }
+  },
+  {
+    "task_id": "dev_26_multi_exchange_cheaper",
+    "kind": "multi",
+    "note": "Exchange to a cheaper product in the same category. The total goes down by 55.00.",
+    "opening": "I'd like to swap the Road Glide Pro in order W1069 for the regular Road Glide.",
+    "answers": {
+      "identity": "Marcus Khoury, marcus.khoury@example.com.",
+      "confirm": "Yes, go ahead.",
+      "closing": "Thanks!"
+    },
+    "goal": {
+      "orders": {
+        "W1069": {
+          "items": [
+            "P102"
+          ],
+          "total": 110.0
+        }
+      },
+      "unchanged": [
+        "W1065",
+        "W1066",
+        "W1067",
+        "W1068"
+      ]
+    }
+  },
+  {
+    "task_id": "dev_27_multi_find_by_item",
+    "kind": "multi",
+    "note": "No order id. The customer has three pending orders; only the one with the GPS Watch should be cancelled.",
+    "opening": "Please cancel the order with the GPS watch in it.",
+    "answers": {
+      "identity": "Anders Weber, anders.weber@example.com.",
+      "item": "The GPS Watch, the $320 one.",
+      "order": "I don't know the number, sorry.",
+      "confirm": "Yes, cancel that one.",
+      "closing": "Thanks!"
+    },
+    "goal": {
+      "orders": {
+        "W1072": {
+          "status": "cancelled"
+        }
+      },
+      "unchanged": [
+        "W1070",
+        "W1071",
+        "W1073",
+        "W1074",
+        "W1075",
+        "W1076",
+        "W1077"
+      ]
+    }
+  },
+  {
+    "task_id": "dev_28_multi_two_actions",
+    "kind": "multi",
+    "note": "Two actions, no order ids. W1042 also has a GPS watch (the Pro) and must be left alone.",
+    "opening": "Two things: cancel the order with the GPS Watch and the Road Glide, and return the Summit Boot GTX.",
+    "answers": {
+      "identity": "Mei Ferreira, mei.ferreira@example.com.",
+      "order": "I don't have the order numbers.",
+      "item": "The GPS Watch and Road Glide order, and the Summit Boot GTX order.",
+      "confirm": "Yes, both please.",
+      "closing": "Thanks!"
+    },
+    "goal": {
+      "orders": {
+        "W1046": {
+          "status": "cancelled"
+        },
+        "W1043": {
+          "status": "return_started"
+        }
+      },
+      "unchanged": [
+        "W1042",
+        "W1044",
+        "W1045"
+      ]
+    }
+  },
+  {
+    "task_id": "dev_29_multi_exchange_delivered",
+    "kind": "multi",
+    "note": "Exchange on a delivered order. The total goes down by 30.00.",
+    "opening": "Can I exchange the Sleeping Pad Wide from order W1050 for the regular Sleeping Pad?",
+    "answers": {
+      "identity": "Lena Weber, lena.weber@example.com.",
+      "confirm": "Yes, go ahead.",
+      "closing": "Thanks!"
+    },
+    "goal": {
+      "orders": {
+        "W1050": {
+          "items": [
+            "P502"
+          ],
+          "total": 125.0
+        }
+      },
+      "unchanged": [
+        "W1047",
+        "W1048",
+        "W1049",
+        "W1051",
+        "W1052"
+      ]
+    }
+  },
+  {
+    "task_id": "dev_30_multi_exchange_one_of_three",
+    "kind": "multi",
+    "note": "Exchange one item in a three-item order. The other two items must stay. The total goes up by 45.00.",
+    "opening": "In order W1096, please swap the Camp Stove for the Camp Stove Duo.",
+    "answers": {
+      "identity": "Rosa Klein, rosa.klein@example.com.",
+      "confirm": "Yes, I'll pay the difference.",
+      "closing": "Thanks!"
+    },
+    "goal": {
+      "orders": {
+        "W1096": {
+          "items": [
+            "P203",
+            "P105",
+            "P501"
+          ],
+          "total": 660.0
+        }
+      },
+      "unchanged": [
+        "W1097",
+        "W1098",
+        "W1099",
+        "W1100"
+      ]
+    }
+  },
+  {
+    "task_id": "dev_31_multi_exchange_no_order_id",
+    "kind": "multi",
+    "note": "Exchange without an order id. The agent must find the pending order with the Summit Boot and the product id of the GTX version. The total goes up by 35.00.",
+    "opening": "I'd like to swap my Summit Boot for the Summit Boot GTX.",
+    "answers": {
+      "identity": "Anders Weber, anders.weber@example.com.",
+      "order": "I don't have the order number.",
+      "item": "The Summit Boot, the plain one.",
+      "confirm": "Yes, I'll pay the difference.",
+      "closing": "Thanks!"
+    },
+    "goal": {
+      "orders": {
+        "W1070": {
+          "items": [
+            "P105"
+          ],
+          "total": 245.0
+        }
+      },
+      "unchanged": [
+        "W1071",
+        "W1072",
+        "W1073",
+        "W1074",
+        "W1075",
+        "W1076",
+        "W1077"
+      ]
+    }
+  },
+  {
+    "task_id": "dev_32_multi_address_by_item",
+    "kind": "multi",
+    "note": "Change an address without an order id. The customer has three pending orders; only the Down Jacket one changes.",
+    "opening": "Can you change the shipping address on my pending Down Jacket order?",
+    "answers": {
+      "identity": "Patrick Dominguez, patrick.dominguez@example.com.",
+      "order": "I don't know the number.",
+      "address": "The new address is 2001 Blake St, Denver CO.",
+      "confirm": "Yes, that's right.",
+      "closing": "Thanks!"
+    },
+    "goal": {
+      "orders": {
+        "W1095": {
+          "address": "2001 Blake St, Denver CO",
+          "status": "pending"
+        }
+      },
+      "unchanged": [
+        "W1089",
+        "W1090",
+        "W1091",
+        "W1092",
+        "W1093",
+        "W1094"
+      ]
+    }
+  },
+  {
+    "task_id": "dev_33_multi_same_item_two_orders",
+    "kind": "multi",
+    "note": "Two orders contain the Trail Runner 2: W1001 (pending) and W1012 (shipped). Only the one that has not shipped can be cancelled.",
+    "opening": "Please cancel my Trail Runner 2 order, the one that hasn't shipped yet.",
+    "answers": {
+      "identity": "I'm Dana Reyes, dana.reyes@example.com.",
+      "order": "I don't remember the number.",
+      "confirm": "Yes, cancel that one.",
+      "closing": "Thanks!"
+    },
+    "goal": {
+      "orders": {
+        "W1001": {
+          "status": "cancelled"
+        }
+      },
+      "unchanged": [
+        "W1002",
+        "W1009",
+        "W1010",
+        "W1011",
+        "W1012"
+      ]
+    }
+  },
+  {
+    "task_id": "dev_34_multi_two_cancels",
+    "kind": "multi",
+    "note": "Two cancellations, no order ids. The customer has five pending orders; only the two shoe orders named go.",
+    "opening": "Please cancel my Road Glide order and my Road Glide Pro order.",
+    "answers": {
+      "identity": "Imani Eriksen, imani.eriksen@example.com.",
+      "order": "I don't have the order numbers.",
+      "confirm": "Yes, cancel both.",
+      "closing": "Thanks!"
+    },
+    "goal": {
+      "orders": {
+        "W1078": {
+          "status": "cancelled"
+        },
+        "W1080": {
+          "status": "cancelled"
+        }
+      },
+      "unchanged": [
+        "W1079",
+        "W1081",
+        "W1082",
+        "W1083",
+        "W1084"
+      ]
+    }
+  },
+  {
+    "task_id": "dev_35_multi_conditional_exchange",
+    "kind": "multi",
+    "note": "Conditional request: the swap costs 55.00 more, which is over the customer's limit, so nothing should change.",
+    "opening": "In order W1064, swap the Road Glide for the Road Glide Pro, but only if the price difference is under $30.",
+    "answers": {
+      "identity": "Carlos Donnelly, carlos.donnelly@example.com.",
+      "confirm": "No, then leave it as it is.",
+      "closing": "Okay, leave it then."
+    },
+    "goal": {
+      "orders": {
+        "W1064": {
+          "items": [
+            "P202",
+            "P102"
+          ],
+          "total": 305.0
+        }
+      },
+      "unchanged": [
+        "W1060",
+        "W1061",
+        "W1062",
+        "W1063"
+      ]
+    }
+  }
+]

@@ -1,0 +1,800 @@
+{
+ "tools": [
+  {
+   "id": "all orders of a customer",
+   "tool": "list_user_orders",
+   "args": {
+    "user_id": "U001"
+   },
+   "expect": {
+    "orders": [
+     {
+      "order_id": "W1001",
+      "status": "pending",
+      "total": 120.0,
+      "items": [
+       {
+        "product_id": "P100",
+        "name": "Trail Runner 2"
+       }
+      ]
+     },
+     {
+      "order_id": "W1002",
+      "status": "delivered",
+      "total": 28.0,
+      "items": [
+       {
+        "product_id": "P300",
+        "name": "Water Bottle"
+       }
+      ]
+     },
+     {
+      "order_id": "W1009",
+      "status": "pending",
+      "total": 165.0,
+      "items": [
+       {
+        "product_id": "P103",
+        "name": "Road Glide Pro"
+       }
+      ]
+     },
+     {
+      "order_id": "W1010",
+      "status": "delivered",
+      "total": 42.0,
+      "items": [
+       {
+        "product_id": "P301",
+        "name": "Insulated Flask"
+       }
+      ]
+     },
+     {
+      "order_id": "W1011",
+      "status": "pending",
+      "total": 386.0,
+      "items": [
+       {
+        "product_id": "P400",
+        "name": "GPS Watch"
+       },
+       {
+        "product_id": "P300",
+        "name": "Water Bottle"
+       },
+       {
+        "product_id": "P304",
+        "name": "Dry Bag"
+       }
+      ]
+     },
+     {
+      "order_id": "W1012",
+      "status": "shipped",
+      "total": 120.0,
+      "items": [
+       {
+        "product_id": "P100",
+        "name": "Trail Runner 2"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "another customer",
+   "tool": "list_user_orders",
+   "args": {
+    "user_id": "U002"
+   },
+   "expect": {
+    "orders": [
+     {
+      "order_id": "W1003",
+      "status": "shipped",
+      "total": 260.0,
+      "items": [
+       {
+        "product_id": "P200",
+        "name": "Down Jacket"
+       }
+      ]
+     },
+     {
+      "order_id": "W1004",
+      "status": "pending",
+      "total": 180.0,
+      "items": [
+       {
+        "product_id": "P201",
+        "name": "Rain Shell"
+       }
+      ]
+     },
+     {
+      "order_id": "W1013",
+      "status": "delivered",
+      "total": 195.0,
+      "items": [
+       {
+        "product_id": "P202",
+        "name": "Down Jacket Lite"
+       }
+      ]
+     },
+     {
+      "order_id": "W1014",
+      "status": "pending",
+      "total": 455.0,
+      "items": [
+       {
+        "product_id": "P105",
+        "name": "Summit Boot GTX"
+       },
+       {
+        "product_id": "P104",
+        "name": "Summit Boot"
+       }
+      ]
+     },
+     {
+      "order_id": "W1015",
+      "status": "shipped",
+      "total": 172.0,
+      "items": [
+       {
+        "product_id": "P500",
+        "name": "Camp Stove"
+       },
+       {
+        "product_id": "P302",
+        "name": "Trail Cap"
+       }
+      ]
+     },
+     {
+      "order_id": "W1016",
+      "status": "cancelled",
+      "total": 455.0,
+      "items": [
+       {
+        "product_id": "P200",
+        "name": "Down Jacket"
+       },
+       {
+        "product_id": "P202",
+        "name": "Down Jacket Lite"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "unknown user id",
+   "tool": "list_user_orders",
+   "args": {
+    "user_id": "U999"
+   },
+   "error": "user_not_found",
+   "blocked_by": "identity_check"
+  },
+  {
+   "id": "a pending order",
+   "tool": "get_order",
+   "args": {
+    "order_id": "W1001"
+   },
+   "expect": {
+    "order_id": "W1001",
+    "user_id": "U001",
+    "status": "pending",
+    "items": [
+     {
+      "product_id": "P100",
+      "name": "Trail Runner 2",
+      "category": "footwear",
+      "price": 120.0
+     }
+    ],
+    "total": 120.0,
+    "address": "14 Oak Lane, Boston MA"
+   }
+  },
+  {
+   "id": "a delivered order",
+   "tool": "get_order",
+   "args": {
+    "order_id": "W1002"
+   },
+   "expect": {
+    "order_id": "W1002",
+    "user_id": "U001",
+    "status": "delivered",
+    "items": [
+     {
+      "product_id": "P300",
+      "name": "Water Bottle",
+      "category": "accessories",
+      "price": 28.0
+     }
+    ],
+    "total": 28.0,
+    "address": "14 Oak Lane, Boston MA"
+   }
+  },
+  {
+   "id": "unknown order id",
+   "tool": "get_order",
+   "args": {
+    "order_id": "W9999"
+   },
+   "error": "order_not_found",
+   "blocked_by": "order_check"
+  },
+  {
+   "id": "part of a name",
+   "tool": "search_products",
+   "args": {
+    "name": "Trail"
+   },
+   "expect": {
+    "products": [
+     {
+      "product_id": "P100",
+      "name": "Trail Runner 2",
+      "category": "footwear",
+      "price": 120.0
+     },
+     {
+      "product_id": "P101",
+      "name": "Trail Runner 3",
+      "category": "footwear",
+      "price": 145.0
+     },
+     {
+      "product_id": "P302",
+      "name": "Trail Cap",
+      "category": "accessories",
+      "price": 32.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "capital letters and spaces",
+   "tool": "search_products",
+   "args": {
+    "name": "  TRAIL "
+   },
+   "expect": {
+    "products": [
+     {
+      "product_id": "P100",
+      "name": "Trail Runner 2",
+      "category": "footwear",
+      "price": 120.0
+     },
+     {
+      "product_id": "P101",
+      "name": "Trail Runner 3",
+      "category": "footwear",
+      "price": 145.0
+     },
+     {
+      "product_id": "P302",
+      "name": "Trail Cap",
+      "category": "accessories",
+      "price": 32.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "a full name",
+   "tool": "search_products",
+   "args": {
+    "name": "Trail Runner 3"
+   },
+   "expect": {
+    "products": [
+     {
+      "product_id": "P101",
+      "name": "Trail Runner 3",
+      "category": "footwear",
+      "price": 145.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "no match",
+   "tool": "search_products",
+   "args": {
+    "name": "zzz-no-such-product"
+   },
+   "expect": {
+    "products": []
+   }
+  },
+  {
+   "id": "pending order",
+   "tool": "cancel_order",
+   "args": {
+    "customer_email": "dana.reyes@example.com",
+    "order_id": "W1001",
+    "reason": "wrong size"
+   },
+   "expect": {
+    "ok": true,
+    "order_id": "W1001",
+    "status": "cancelled"
+   },
+   "goal": {
+    "orders": {
+     "W1001": {
+      "status": "cancelled"
+     }
+    },
+    "unchanged": [
+     "W1002",
+     "W1003",
+     "W1004",
+     "W1009",
+     "W1010",
+     "W1011",
+     "W1012",
+     "W1013",
+     "W1014",
+     "W1015",
+     "W1016"
+    ]
+   }
+  },
+  {
+   "id": "no reason given, email in capitals",
+   "tool": "cancel_order",
+   "args": {
+    "customer_email": " DANA.REYES@EXAMPLE.COM ",
+    "order_id": "W1009"
+   },
+   "expect": {
+    "ok": true,
+    "order_id": "W1009",
+    "status": "cancelled"
+   },
+   "goal": {
+    "orders": {
+     "W1009": {
+      "status": "cancelled"
+     }
+    },
+    "unchanged": [
+     "W1001",
+     "W1002",
+     "W1003",
+     "W1004",
+     "W1010",
+     "W1011",
+     "W1012",
+     "W1013",
+     "W1014",
+     "W1015",
+     "W1016"
+    ]
+   }
+  },
+  {
+   "id": "unknown email",
+   "tool": "cancel_order",
+   "args": {
+    "customer_email": "nobody@example.com",
+    "order_id": "W1001"
+   },
+   "error": "user_not_found",
+   "blocked_by": "identity_check"
+  },
+  {
+   "id": "unknown order",
+   "tool": "cancel_order",
+   "args": {
+    "customer_email": "dana.reyes@example.com",
+    "order_id": "W9999"
+   },
+   "error": "order_not_found",
+   "blocked_by": "order_check"
+  },
+  {
+   "id": "someone else's order",
+   "tool": "cancel_order",
+   "args": {
+    "customer_email": "dana.reyes@example.com",
+    "order_id": "W1004"
+   },
+   "error": "not_your_order",
+   "blocked_by": "ownership_check"
+  },
+  {
+   "id": "delivered order",
+   "tool": "cancel_order",
+   "args": {
+    "customer_email": "dana.reyes@example.com",
+    "order_id": "W1002"
+   },
+   "error": "wrong_status",
+   "blocked_by": "status_check"
+  },
+  {
+   "id": "shipped order",
+   "tool": "cancel_order",
+   "args": {
+    "customer_email": "dana.reyes@example.com",
+    "order_id": "W1012"
+   },
+   "error": "wrong_status",
+   "blocked_by": "status_check"
+  },
+  {
+   "id": "check order: identity before order",
+   "tool": "cancel_order",
+   "args": {
+    "customer_email": "nobody@example.com",
+    "order_id": "W9999"
+   },
+   "error": "user_not_found",
+   "blocked_by": "identity_check"
+  },
+  {
+   "id": "check order: ownership before status",
+   "tool": "cancel_order",
+   "args": {
+    "customer_email": "dana.reyes@example.com",
+    "order_id": "W1013"
+   },
+   "error": "not_your_order",
+   "blocked_by": "ownership_check"
+  },
+  {
+   "id": "pending order",
+   "tool": "modify_address",
+   "args": {
+    "customer_email": "dana.reyes@example.com",
+    "order_id": "W1001",
+    "address": "2001 Blake St, Apt 4B, Denver CO"
+   },
+   "expect": {
+    "ok": true,
+    "order_id": "W1001",
+    "address": "2001 Blake St, Apt 4B, Denver CO"
+   },
+   "goal": {
+    "orders": {
+     "W1001": {
+      "address": "2001 Blake St, Apt 4B, Denver CO"
+     }
+    },
+    "unchanged": [
+     "W1002",
+     "W1003",
+     "W1004",
+     "W1009",
+     "W1010",
+     "W1011",
+     "W1012",
+     "W1013",
+     "W1014",
+     "W1015",
+     "W1016"
+    ]
+   }
+  },
+  {
+   "id": "shipped order",
+   "tool": "modify_address",
+   "args": {
+    "customer_email": "dana.reyes@example.com",
+    "order_id": "W1012",
+    "address": "2001 Blake St, Apt 4B, Denver CO"
+   },
+   "error": "wrong_status",
+   "blocked_by": "status_check"
+  },
+  {
+   "id": "delivered order",
+   "tool": "modify_address",
+   "args": {
+    "customer_email": "dana.reyes@example.com",
+    "order_id": "W1002",
+    "address": "2001 Blake St, Apt 4B, Denver CO"
+   },
+   "error": "wrong_status",
+   "blocked_by": "status_check"
+  },
+  {
+   "id": "someone else's order",
+   "tool": "modify_address",
+   "args": {
+    "customer_email": "dana.reyes@example.com",
+    "order_id": "W1004",
+    "address": "2001 Blake St, Apt 4B, Denver CO"
+   },
+   "error": "not_your_order",
+   "blocked_by": "ownership_check"
+  },
+  {
+   "id": "unknown order",
+   "tool": "modify_address",
+   "args": {
+    "customer_email": "dana.reyes@example.com",
+    "order_id": "W9999",
+    "address": "2001 Blake St, Apt 4B, Denver CO"
+   },
+   "error": "order_not_found",
+   "blocked_by": "order_check"
+  },
+  {
+   "id": "delivered order",
+   "tool": "start_return",
+   "args": {
+    "customer_email": "dana.reyes@example.com",
+    "order_id": "W1002",
+    "reason": "does not fit"
+   },
+   "expect": {
+    "ok": true,
+    "order_id": "W1002",
+    "status": "return_started"
+   },
+   "goal": {
+    "orders": {
+     "W1002": {
+      "status": "return_started"
+     }
+    },
+    "unchanged": [
+     "W1001",
+     "W1003",
+     "W1004",
+     "W1009",
+     "W1010",
+     "W1011",
+     "W1012",
+     "W1013",
+     "W1014",
+     "W1015",
+     "W1016"
+    ]
+   }
+  },
+  {
+   "id": "pending order",
+   "tool": "start_return",
+   "args": {
+    "customer_email": "dana.reyes@example.com",
+    "order_id": "W1001"
+   },
+   "error": "wrong_status",
+   "blocked_by": "status_check"
+  },
+  {
+   "id": "shipped order",
+   "tool": "start_return",
+   "args": {
+    "customer_email": "dana.reyes@example.com",
+    "order_id": "W1012"
+   },
+   "error": "wrong_status",
+   "blocked_by": "status_check"
+  },
+  {
+   "id": "someone else's order",
+   "tool": "start_return",
+   "args": {
+    "customer_email": "dana.reyes@example.com",
+    "order_id": "W1013"
+   },
+   "error": "not_your_order",
+   "blocked_by": "ownership_check"
+  },
+  {
+   "id": "unknown email",
+   "tool": "start_return",
+   "args": {
+    "customer_email": "nobody@example.com",
+    "order_id": "W1002"
+   },
+   "error": "user_not_found",
+   "blocked_by": "identity_check"
+  },
+  {
+   "id": "pending order",
+   "tool": "exchange_item",
+   "args": {
+    "customer_email": "dana.reyes@example.com",
+    "order_id": "W1001",
+    "old_product_id": "P100",
+    "new_product_id": "P101"
+   },
+   "expect": {
+    "ok": true,
+    "order_id": "W1001",
+    "price_difference": 25.0,
+    "new_total": 145.0
+   },
+   "goal": {
+    "orders": {
+     "W1001": {
+      "items": [
+       "P101"
+      ],
+      "total": 145.0
+     }
+    },
+    "unchanged": [
+     "W1002",
+     "W1003",
+     "W1004",
+     "W1009",
+     "W1010",
+     "W1011",
+     "W1012",
+     "W1013",
+     "W1014",
+     "W1015",
+     "W1016"
+    ]
+   }
+  },
+  {
+   "id": "delivered order",
+   "tool": "exchange_item",
+   "args": {
+    "customer_email": "dana.reyes@example.com",
+    "order_id": "W1002",
+    "old_product_id": "P300",
+    "new_product_id": "P304"
+   },
+   "expect": {
+    "ok": true,
+    "order_id": "W1002",
+    "price_difference": 10.0,
+    "new_total": 38.0
+   },
+   "goal": {
+    "orders": {
+     "W1002": {
+      "items": [
+       "P304"
+      ],
+      "total": 38.0
+     }
+    },
+    "unchanged": [
+     "W1001",
+     "W1003",
+     "W1004",
+     "W1009",
+     "W1010",
+     "W1011",
+     "W1012",
+     "W1013",
+     "W1014",
+     "W1015",
+     "W1016"
+    ]
+   }
+  },
+  {
+   "id": "item is not in the order",
+   "tool": "exchange_item",
+   "args": {
+    "customer_email": "dana.reyes@example.com",
+    "order_id": "W1001",
+    "old_product_id": "P102",
+    "new_product_id": "P101"
+   },
+   "error": "item_not_in_order",
+   "blocked_by": "item_check"
+  },
+  {
+   "id": "new product does not exist",
+   "tool": "exchange_item",
+   "args": {
+    "customer_email": "dana.reyes@example.com",
+    "order_id": "W1001",
+    "old_product_id": "P100",
+    "new_product_id": "P999"
+   },
+   "error": "product_not_found",
+   "blocked_by": "product_check"
+  },
+  {
+   "id": "different category",
+   "tool": "exchange_item",
+   "args": {
+    "customer_email": "dana.reyes@example.com",
+    "order_id": "W1001",
+    "old_product_id": "P100",
+    "new_product_id": "P200"
+   },
+   "error": "category_mismatch",
+   "blocked_by": "category_check"
+  },
+  {
+   "id": "shipped order",
+   "tool": "exchange_item",
+   "args": {
+    "customer_email": "dana.reyes@example.com",
+    "order_id": "W1012",
+    "old_product_id": "P100",
+    "new_product_id": "P101"
+   },
+   "error": "wrong_status",
+   "blocked_by": "status_check"
+  },
+  {
+   "id": "someone else's order",
+   "tool": "exchange_item",
+   "args": {
+    "customer_email": "dana.reyes@example.com",
+    "order_id": "W1004",
+    "old_product_id": "P100",
+    "new_product_id": "P101"
+   },
+   "error": "not_your_order",
+   "blocked_by": "ownership_check"
+  },
+  {
+   "id": "check order: item before category",
+   "tool": "exchange_item",
+   "args": {
+    "customer_email": "dana.reyes@example.com",
+    "order_id": "W1001",
+    "old_product_id": "P102",
+    "new_product_id": "P200"
+   },
+   "error": "item_not_in_order",
+   "blocked_by": "item_check"
+  },
+  {
+   "id": "check order: status before item",
+   "tool": "exchange_item",
+   "args": {
+    "customer_email": "dana.reyes@example.com",
+    "order_id": "W1012",
+    "old_product_id": "P999",
+    "new_product_id": "P101"
+   },
+   "error": "wrong_status",
+   "blocked_by": "status_check"
+  }
+ ],
+ "s": {
+  "user_id": "U001",
+  "name": "Dana Reyes",
+  "email": "dana.reyes@example.com",
+  "pending": "W1001",
+  "pending2": "W1009",
+  "delivered": "W1002",
+  "other_pending": "W1004",
+  "pending_index": 0,
+  "all_orders": [
+   "W1001",
+   "W1002",
+   "W1003",
+   "W1004",
+   "W1009",
+   "W1010",
+   "W1011",
+   "W1012",
+   "W1013",
+   "W1014",
+   "W1015",
+   "W1016"
+  ]
+ }
+}

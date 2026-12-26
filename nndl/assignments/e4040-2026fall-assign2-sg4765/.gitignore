@@ -1,0 +1,25 @@
+#################
+#Temporary files#
+#################
+*.swp
+*.pyc
+.env/*
+
+
+###############
+# Data  files #
+###############
+assignment2-task5/
+*.zip
+data/
+data/**
+*.part
+
+###############
+# Other files #
+###############
+.ipynb_checkpoints/
+ref/
+test.ipynb
+__pycache__/
+.idea/

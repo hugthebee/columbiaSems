@@ -1,0 +1,9 @@
+{
+  "schema_version": 2,
+  "runs": {
+    "baseline": "baseline/run.json",
+    "teacher_forcing_05": "teacher_forcing_05/run.json",
+    "teacher_forcing_00": "teacher_forcing_00/run.json"
+  },
+  "analysis_run": "teacher_forcing_05"
+}

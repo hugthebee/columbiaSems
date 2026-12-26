@@ -1,0 +1,10 @@
+# Run settings. Training (src/train.py) reads this file; results go to results/<name>_seed<seed>/
+name: rgb_light
+modality: rgb          # rgbd | rgb | depth   (C1)
+split: iw             # iw = image-wise 80/10/10 (splits/iw_*.txt); paper = official 90/10
+noise: false             # C3 sensor-noise augmentation during training
+lighting: true          # C2 lighting augmentation during training
+epochs: 50
+batches_per_epoch: 1000
+batch_size: 8
+learning_rate: 0.001

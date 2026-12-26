@@ -1,0 +1,80 @@
+[
+  {
+    "run": "rgb_seed0",
+    "modality": "rgb",
+    "seed": 0,
+    "best_epoch": 28,
+    "validation_correct": 78,
+    "validation_total": 88,
+    "validation_accuracy": 0.8863636363636364,
+    "first_loss": 0.31636109948158264,
+    "final_loss": 0.07661135494709015,
+    "checkpoint_sha256": "18e1812998cb32fe37e83fedce8a5fa1c643823fbc6356c1799cbeb3350622db",
+    "training_curves_sha256": "6a344bb220b3034699bfd42ad1a0ac39858d23a930b35f3972f7814992d74555"
+  },
+  {
+    "run": "rgb_seed1",
+    "modality": "rgb",
+    "seed": 1,
+    "best_epoch": 29,
+    "validation_correct": 72,
+    "validation_total": 88,
+    "validation_accuracy": 0.8181818181818182,
+    "first_loss": 0.3010666072368622,
+    "final_loss": 0.07568518072366714,
+    "checkpoint_sha256": "c2ce57385c9e4f99fc4f1bf6763a9b805a0994866c2728e8ab3e2ae69077e8b7",
+    "training_curves_sha256": "f8c7b944ce558b6b25af5f4d6bba36638bafe16dd52e92862c50b0feff634a36"
+  },
+  {
+    "run": "rgb_seed2",
+    "modality": "rgb",
+    "seed": 2,
+    "best_epoch": 27,
+    "validation_correct": 79,
+    "validation_total": 88,
+    "validation_accuracy": 0.8977272727272727,
+    "first_loss": 0.26918497681617737,
+    "final_loss": 0.07108902931213379,
+    "checkpoint_sha256": "784c20c99f8540dda387099be9372fbe8b5d953e678c157c0c47991c8886d6c4",
+    "training_curves_sha256": "aec3512f7bacd8c9250139757a1babbd1759f6813e7648d38bdb0d007bb3a7c7"
+  },
+  {
+    "run": "depth_seed0",
+    "modality": "depth",
+    "seed": 0,
+    "best_epoch": 31,
+    "validation_correct": 66,
+    "validation_total": 88,
+    "validation_accuracy": 0.75,
+    "first_loss": 0.3643242120742798,
+    "final_loss": 0.08109419792890549,
+    "checkpoint_sha256": "1a137325a003444ee9a363b29a156cee33def9e762ecd0c84a61d77a7828ba41",
+    "training_curves_sha256": "6c17cbbcb48490c7d26e60ac6f440fd3a03b54b91ef0a3eda1ddf3a1656994c0"
+  },
+  {
+    "run": "depth_seed1",
+    "modality": "depth",
+    "seed": 1,
+    "best_epoch": 25,
+    "validation_correct": 50,
+    "validation_total": 88,
+    "validation_accuracy": 0.5681818181818182,
+    "first_loss": 0.3212749660015106,
+    "final_loss": 0.08598711341619492,
+    "checkpoint_sha256": "ca9b7b77d9eaff9028524fac131595c5dd6431e307566e2ab879e70c069fb7bd",
+    "training_curves_sha256": "14b9469d55212021546724adf2db23439f3cef1fd8aa6ce40b1d28de0aec8c9c"
+  },
+  {
+    "run": "depth_seed2",
+    "modality": "depth",
+    "seed": 2,
+    "best_epoch": 27,
+    "validation_correct": 71,
+    "validation_total": 88,
+    "validation_accuracy": 0.8068181818181818,
+    "first_loss": 0.34053459763526917,
+    "final_loss": 0.0767807811498642,
+    "checkpoint_sha256": "5fff38757c51f42f150a6dae71e1ebe1849682c631f06d8aba35644b1afdcb29",
+    "training_curves_sha256": "78d7a5b296f468a82d0fbb433d25003bcf19b8e504e7a973025386975c8e6121"
+  }
+]

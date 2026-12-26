@@ -1,0 +1,9 @@
+name: rgbd
+modality: rgbd
+split: iw
+noise: false
+lighting: false
+epochs: 32
+batches_per_epoch: 89
+batch_size: 8
+learning_rate: 0.001

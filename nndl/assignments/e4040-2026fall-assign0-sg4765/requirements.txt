@@ -1,0 +1,4 @@
+# Assignment 0 runs in a Google Colab Python 3 CPU runtime.
+# Use Colab's preinstalled TensorFlow, NumPy, and Matplotlib packages.
+# No pip installation is required; the notebook setup cell reports versions.
+# See README.md for opening, saving, and submitting the notebook.

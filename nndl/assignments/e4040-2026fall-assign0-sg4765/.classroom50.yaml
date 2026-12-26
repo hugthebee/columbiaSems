@@ -1,0 +1,12 @@
+schema: "classroom50/repo-config/v1"
+classroom: "e4040-2026fall"
+assignment: "e4040-2026fall-assign0"
+owner:
+  username: "hugthebee"
+  id: 92810030
+  accepted_at: "2026-09-22T17:46:48Z"
+source:
+  owner: "ecbme4040"
+  owner_id: 67205044
+  repo: "e4040-2026fall-assign0"
+  branch: "main"

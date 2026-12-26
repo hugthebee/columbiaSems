@@ -1,0 +1,28 @@
+{
+  "device": "NVIDIA L4",
+  "tensorflow": "2.21.0",
+  "checkpoint": "results/rgbd_seed0/best.keras",
+  "checkpoint_sha256": "cb909223af2464d8c7751c2d01eec5f158dce9ccb7499026a9eead6a9720f369",
+  "input_shape": [
+    1,
+    224,
+    224,
+    4
+  ],
+  "split": "iw_test",
+  "images": 89,
+  "warmup": 20,
+  "repeats": 3,
+  "samples": 267,
+  "scope": "Preprocessed RGB-D tensor to synchronized CPU output maps; second timing adds top-1 decoding. Disk I/O, preprocessing, model loading, and metric scoring excluded.",
+  "forward": {
+    "mean_ms": 4.014459116110748,
+    "median_ms": 3.9523729997199553,
+    "p95_ms": 4.415988900109368
+  },
+  "forward_and_decode": {
+    "mean_ms": 9.823483835221401,
+    "median_ms": 9.753522999744746,
+    "p95_ms": 10.456709200161638
+  }
+}

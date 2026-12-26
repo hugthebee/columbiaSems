@@ -1,0 +1,12 @@
+tensorflow[and-cuda]>=2.19
+numpy
+opencv-python-headless
+pillow
+scipy
+scikit-image
+matplotlib
+pandas
+pyyaml
+jupyter
+ipykernel
+keras

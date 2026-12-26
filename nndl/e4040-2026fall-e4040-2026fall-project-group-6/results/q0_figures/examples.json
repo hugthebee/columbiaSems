@@ -1,0 +1,89 @@
+{
+  "split": "iw_test",
+  "selection": "First unused match and first unused misses in two distinct categories per seed when available.",
+  "failure_detail": "IoU and angular error refer to the annotation with the greatest raster IoU.",
+  "maps": "Post-processed model maps. Display scales are fixed across seeds.",
+  "examples": [
+    {
+      "seed": 0,
+      "image_id": "0101",
+      "correct": true,
+      "category": "Match",
+      "best_iou": 0.458288959886404,
+      "angle_error_degrees": 0.6280170198103089,
+      "checkpoint_sha256": "cb909223af2464d8c7751c2d01eec5f158dce9ccb7499026a9eead6a9720f369"
+    },
+    {
+      "seed": 0,
+      "image_id": "0115",
+      "correct": false,
+      "category": "IoU fails",
+      "best_iou": 0.12966130687649674,
+      "angle_error_degrees": 1.7706261248918063,
+      "checkpoint_sha256": "cb909223af2464d8c7751c2d01eec5f158dce9ccb7499026a9eead6a9720f369"
+    },
+    {
+      "seed": 0,
+      "image_id": "0141",
+      "correct": false,
+      "category": "Angle fails",
+      "best_iou": 0.3312538989394885,
+      "angle_error_degrees": 51.785762505915535,
+      "checkpoint_sha256": "cb909223af2464d8c7751c2d01eec5f158dce9ccb7499026a9eead6a9720f369"
+    },
+    {
+      "seed": 1,
+      "image_id": "0134",
+      "correct": true,
+      "category": "Match",
+      "best_iou": 0.3408906882591093,
+      "angle_error_degrees": 5.4212405024461,
+      "checkpoint_sha256": "7d40dbc169d46f945cce94d0f08b9157bdeeeaaea955e935ea8bbd83c77d4b45"
+    },
+    {
+      "seed": 1,
+      "image_id": "0110",
+      "correct": false,
+      "category": "Angle fails",
+      "best_iou": 0.3659772055719713,
+      "angle_error_degrees": 89.48836550537084,
+      "checkpoint_sha256": "7d40dbc169d46f945cce94d0f08b9157bdeeeaaea955e935ea8bbd83c77d4b45"
+    },
+    {
+      "seed": 1,
+      "image_id": "0413",
+      "correct": false,
+      "category": "IoU fails",
+      "best_iou": 0.0,
+      "angle_error_degrees": 14.838579246686367,
+      "checkpoint_sha256": "7d40dbc169d46f945cce94d0f08b9157bdeeeaaea955e935ea8bbd83c77d4b45"
+    },
+    {
+      "seed": 2,
+      "image_id": "0142",
+      "correct": true,
+      "category": "Match",
+      "best_iou": 0.49923076923076926,
+      "angle_error_degrees": 7.4221861273627106,
+      "checkpoint_sha256": "215fee35beed0624f716b4d75ada4a65b1cefe61dcf43cd4a5736ecac3163690"
+    },
+    {
+      "seed": 2,
+      "image_id": "0312",
+      "correct": false,
+      "category": "IoU fails",
+      "best_iou": 0.11308466548253404,
+      "angle_error_degrees": 20.101983757668506,
+      "checkpoint_sha256": "215fee35beed0624f716b4d75ada4a65b1cefe61dcf43cd4a5736ecac3163690"
+    },
+    {
+      "seed": 2,
+      "image_id": "0176",
+      "correct": false,
+      "category": "Angle fails",
+      "best_iou": 0.5792349726775956,
+      "angle_error_degrees": 35.5815096912753,
+      "checkpoint_sha256": "215fee35beed0624f716b4d75ada4a65b1cefe61dcf43cd4a5736ecac3163690"
+    }
+  ]
+}

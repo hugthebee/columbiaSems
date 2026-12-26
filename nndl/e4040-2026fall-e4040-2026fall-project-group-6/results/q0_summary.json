@@ -1,0 +1,96 @@
+{
+  "runs": [
+    {
+      "seed": 0,
+      "run": "rgbd_seed0",
+      "config": {
+        "batch_size": 8,
+        "batches_per_epoch": 89,
+        "epochs": 32,
+        "learning_rate": 0.001,
+        "lighting": false,
+        "modality": "rgbd",
+        "name": "rgbd",
+        "noise": false,
+        "seed": 0,
+        "split": "iw",
+        "validation_split": "iw_val"
+      },
+      "sha256": {
+        "best.keras": "cb909223af2464d8c7751c2d01eec5f158dce9ccb7499026a9eead6a9720f369",
+        "config.yaml": "e76245a3a66baa1c19480f4dfcd73e318e852c5c82e19416076a2a0fc951bca7",
+        "best.json": "b359493ce8ef29d788f3ff165efc580404cd22dc5354f9c85e57e0c373a7d2eb",
+        "train_ids.txt": "f67a6e75fcab725e1c0134e3c129c1b77b56807ad7a5ab2b6c30b1211fc37b32",
+        "validation_ids.txt": "bbbca7468193e7ae46fb05a183be62a95c8f0b56630374b65d48e771c12cc22a"
+      },
+      "best_epoch": 29,
+      "validation_correct": 80,
+      "validation_total": 88,
+      "correct": 76,
+      "total": 89,
+      "accuracy": 0.8539325842696629
+    },
+    {
+      "seed": 1,
+      "run": "rgbd_seed1",
+      "config": {
+        "batch_size": 8,
+        "batches_per_epoch": 89,
+        "epochs": 32,
+        "learning_rate": 0.001,
+        "lighting": false,
+        "modality": "rgbd",
+        "name": "rgbd",
+        "noise": false,
+        "seed": 1,
+        "split": "iw",
+        "validation_split": "iw_val"
+      },
+      "sha256": {
+        "best.keras": "7d40dbc169d46f945cce94d0f08b9157bdeeeaaea955e935ea8bbd83c77d4b45",
+        "config.yaml": "b2dccdf18244176609f23f2243a7abba1b9dae1c8a744b2d1c7a2a9a7a3b7ab1",
+        "best.json": "a96040af34b1922aaa7b802bf6a5f6ee8c407a3a87a6f4e16e7948a15afaf8b2",
+        "train_ids.txt": "f67a6e75fcab725e1c0134e3c129c1b77b56807ad7a5ab2b6c30b1211fc37b32",
+        "validation_ids.txt": "bbbca7468193e7ae46fb05a183be62a95c8f0b56630374b65d48e771c12cc22a"
+      },
+      "best_epoch": 29,
+      "validation_correct": 79,
+      "validation_total": 88,
+      "correct": 71,
+      "total": 89,
+      "accuracy": 0.797752808988764
+    },
+    {
+      "seed": 2,
+      "run": "rgbd_seed2",
+      "config": {
+        "batch_size": 8,
+        "batches_per_epoch": 89,
+        "epochs": 32,
+        "learning_rate": 0.001,
+        "lighting": false,
+        "modality": "rgbd",
+        "name": "rgbd",
+        "noise": false,
+        "seed": 2,
+        "split": "iw",
+        "validation_split": "iw_val"
+      },
+      "sha256": {
+        "best.keras": "215fee35beed0624f716b4d75ada4a65b1cefe61dcf43cd4a5736ecac3163690",
+        "config.yaml": "3f351f3fd5c72060a42681692d5011107637b57665865ec9d89d69c072d5fe58",
+        "best.json": "7fe03431be44f84c1769264bc134bc81985a7ebc9781abef5caee7c29cb97a32",
+        "train_ids.txt": "f67a6e75fcab725e1c0134e3c129c1b77b56807ad7a5ab2b6c30b1211fc37b32",
+        "validation_ids.txt": "bbbca7468193e7ae46fb05a183be62a95c8f0b56630374b65d48e771c12cc22a"
+      },
+      "best_epoch": 29,
+      "validation_correct": 71,
+      "validation_total": 88,
+      "correct": 72,
+      "total": 89,
+      "accuracy": 0.8089887640449438
+    }
+  ],
+  "mean_accuracy": 0.8202247191011236,
+  "sample_std_accuracy": 0.029727542820950466
+}

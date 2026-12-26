@@ -1,0 +1,19 @@
+# dataset and large files (never uploaded)
+data/
+cache/
+*.zip
+*.tiff
+*.keras
+*.h5
+results/*/
+results/log_*.txt
+__pycache__/
+.ipynb_checkpoints/
+.impeccable/
+.venv/
+__pycache__/
+/SREEJA_CHECKLIST.md
+!results/l3_rgbd/
+!results/l3_rgb/
+!results/l4_inference/
+!results/q0_figures/

@@ -1,0 +1,2 @@
+# Folder that contains the Cornell folders 01/ ... 10/ (on the GCP VM after scripts/setup_vm.sh)
+data_root: ~/data/cornell
